@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartiasa Catering — Masakan Melayu Sambas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --br:#4A1E08;--bm:#6B2F0A;--bl:#8B3E12;--g:#C8882A;--gl:#E8B85A;
+  --cr:#FFFDF8;--cd:#F5EBD8;--cm:#FBF5EA;
+  --tm:#2A1A0A;--ts:#5C3D20;--tl:#9C7A5A;
+  --bo:rgba(107,47,10,0.10);--bos:rgba(107,47,10,0.20);
+  --r:14px;--rs:8px;--rp:100px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--cr);color:var(--tm);overflow-x:hidden;-webkit-tap-highlight-color:transparent;}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--br);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease, visibility .6s ease;}
+#loader.hide{opacity:0;visibility:hidden;}
+.loader-logo{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:#fff;letter-spacing:0.1em;opacity:0;animation:fadeUp .8s ease .2s forwards;}
+.loader-sub{font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gl);margin-top:8px;opacity:0;animation:fadeUp .8s ease .5s forwards;}
+.loader-bar{width:120px;height:1px;background:rgba(255,255,255,.15);margin-top:2.5rem;overflow:hidden;opacity:0;animation:fadeUp .8s ease .7s forwards;}
+.loader-fill{height:100%;width:0;background:var(--gl);animation:fill 1.2s ease .9s forwards;}
+@keyframes fill{to{width:100%;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s,box-shadow .4s;}
+nav.scrolled{background:rgba(251,245,234,.95);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--bo);}
+.nav-inner{max-width:1140px;margin:0 auto;padding:0 2.5rem;height:68px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:#fff;letter-spacing:0.05em;text-decoration:none;transition:color .3s;}
+nav.scrolled .nav-logo{color:var(--bm);}
+.nav-logo span{color:var(--gl);margin:0 3px;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center;}
+.nav-links a{font-size:12px;letter-spacing:0.06em;color:rgba(255,255,255,.75);text-decoration:none;font-weight:400;transition:color .2s;text-transform:uppercase;}
+nav.scrolled .nav-links a{color:var(--ts);}
+.nav-links a:hover{color:var(--gl);}
+nav.scrolled .nav-links a:hover{color:var(--bm);}
+.nav-cta{background:var(--g) !important;color:var(--br) !important;padding:8px 22px;border-radius:var(--rp);font-weight:500 !important;transition:background .2s,transform .1s !important;}
+.nav-cta:hover{background:var(--gl) !important;transform:translateY(-1px);}
+.hamburger{display:none;cursor:pointer;flex-direction:column;gap:5px;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:#fff;transition:background .3s, transform .3s, opacity .3s;}
+nav.scrolled .hamburger span{background:var(--bm);}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:var(--br);
+  display:flex;align-items:center;
+  padding:100px 2.5rem 80px;
+  position:relative;overflow:hidden;
+}
+/* Base background — deep texture using repeating geometric */
+.hero-bg-base{
+  position:absolute;inset:0;
+  background-color:#3A1506;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(200%2C136%2C42%2C0.07)' stroke-width='0.5'%3E%3Crect x='10' y='10' width='60' height='60' rx='2'/%3E%3Crect x='20' y='20' width='40' height='40' rx='1'/%3E%3Cline x1='40' y1='10' x2='40' y2='70'/%3E%3Cline x1='10' y1='40' x2='70' y2='40'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3Ccircle cx='70' cy='10' r='2'/%3E%3Ccircle cx='10' cy='70' r='2'/%3E%3Ccircle cx='70' cy='70' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:80px 80px;
+}
+/* Diagonal slash pattern overlay */
+.hero-bg-slash{
+  position:absolute;inset:0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='0' y1='40' x2='40' y2='0' stroke='rgba(200%2C136%2C42%2C0.04)' stroke-width='1'/%3E%3C/svg%3E");
+  background-size:40px 40px;
+}
+/* Vignette — dark edges, lighter center-left */
+.hero-bg-vignette{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 80% at 25% 55%, rgba(107,47,10,.0) 0%, rgba(30,10,2,.7) 100%),
+    radial-gradient(ellipse 50% 60% at 85% 15%, rgba(200,136,42,.05) 0%, transparent 60%);
+}
+/* Gold light bloom bottom-right */
+.hero-bg-bloom{
+  position:absolute;
+  width:600px;height:600px;
+  right:-100px;bottom:-200px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(200,136,42,.12) 0%, transparent 70%);
+}
+/* Top-left accent light */
+.hero-bg-bloom2{
+  position:absolute;
+  width:400px;height:400px;
+  left:-80px;top:-80px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(200,136,42,.07) 0%, transparent 65%);
+}
+/* Decorative rings */
+.hero-ring{position:absolute;border-radius:50%;border:1px solid rgba(200,136,42,.08);}
+.hero-ring-1{width:700px;height:700px;right:-200px;top:-200px;}
+.hero-ring-2{width:500px;height:500px;right:-100px;top:-100px;border-color:rgba(200,136,42,.05);}
+.hero-ring-3{width:300px;height:300px;right:0;top:0;border-color:rgba(200,136,42,.12);}
+/* Horizontal gold line accent */
+.hero-line-accent{
+  position:absolute;
+  left:0;right:0;
+  bottom:0;
+  height:2px;
+  background:linear-gradient(90deg, transparent, rgba(200,136,42,.4), rgba(200,136,42,.7), rgba(200,136,42,.4), transparent);
+}
+/* Film grain */
+.hero-grain{position:absolute;inset:0;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;}
+.hero-bg-pattern{display:none;}
+/* Batik SVG ornaments */
+.hero-ornament-svg{position:absolute;pointer-events:none;}
+.hero-ornament-bl{width:240px;height:240px;bottom:-70px;left:-70px;opacity:.55;}
+.hero-ornament-tr{width:170px;height:170px;top:90px;left:46%;opacity:.45;}
+.hero-inner{max-width:1140px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gl);margin-bottom:1.5rem;font-weight:400;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:20px;height:1px;background:var(--gl);opacity:.6;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5.5vw,72px);font-weight:300;color:#fff;line-height:1.05;margin-bottom:1.5rem;letter-spacing:-0.01em;}
+.hero h1 em{font-style:italic;color:var(--gl);}
+.hero-desc{font-size:14px;color:rgba(255,255,255,.5);max-width:380px;margin-bottom:2.5rem;line-height:1.8;font-weight:300;letter-spacing:0.01em;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-gold{background:var(--g);color:var(--br);border:none;border-radius:var(--rp);padding:14px 32px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:0.04em;transition:background .2s,transform .15s;text-decoration:none;display:inline-block;}
+.btn-gold:hover{background:var(--gl);transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);border-radius:var(--rp);padding:14px 32px;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:0.04em;transition:all .2s;text-decoration:none;display:inline-block;}
+.btn-ghost:hover{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.04);}
+
+/* HERO VISUAL */
+.hero-visual{display:flex;flex-direction:column;gap:14px;}
+.hv-main{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:1.75rem;position:relative;overflow:hidden;}
+.hv-main::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(200,136,42,.4),transparent);}
+.hv-icon{width:56px;height:56px;border-radius:10px;background:rgba(200,136,42,.15);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:1rem;}
+.hv-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px;}
+.hv-val{font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;font-weight:400;letter-spacing:0.02em;}
+.hv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.hv-stat{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:var(--rs);padding:1.25rem;text-align:center;}
+.hv-stat-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--gl);line-height:1;}
+.hv-stat-lbl{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:5px;}
+
+/* SCROLL INDICATOR */
+.scroll-ind{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp .8s ease 2s forwards;}
+.scroll-ind span{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,.35);}
+.scroll-line{width:1px;height:40px;background:rgba(255,255,255,.15);position:relative;overflow:hidden;}
+.scroll-line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--gl);animation:scrollDown 2s ease infinite 2.5s;}
+@keyframes scrollDown{0%{top:-100%;}100%{top:100%;}}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--g);padding:14px 0;overflow:hidden;}
+.marquee-track{display:flex;gap:0;animation:marquee 20s linear infinite;}
+.marquee-item{display:flex;align-items:center;gap:20px;white-space:nowrap;padding:0 30px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--br);font-weight:500;}
+.marquee-dot{width:4px;height:4px;border-radius:50%;background:var(--br);opacity:.4;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* SECTIONS */
+.wrap{max-width:1140px;margin:0 auto;padding:0 2.5rem;}
+.section{padding:6rem 0;}
+.sec-eye{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--g);font-weight:500;margin-bottom:.75rem;display:flex;align-items:center;gap:10px;}
+.sec-eye::before{content:'';display:block;width:20px;height:1px;background:var(--g);}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,48px);font-weight:300;color:var(--br);line-height:1.15;margin-bottom:.75rem;letter-spacing:-0.01em;}
+.sec-sub{font-size:13px;color:var(--tl);max-width:480px;margin-bottom:3.5rem;line-height:1.8;font-weight:300;}
+
+/* PAKET */
+.paket-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5px;background:var(--bo);}
+.paket-card{background:var(--cr);padding:2rem;cursor:pointer;transition:background .2s;position:relative;overflow:hidden;}
+.paket-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:transparent;transition:background .3s;}
+.paket-card:hover{background:var(--cm);}
+.paket-card:hover::after{background:var(--g);}
+.paket-card.featured::after{background:var(--bm);}
+.paket-tag{font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--g);font-weight:500;margin-bottom:1.25rem;display:block;}
+.paket-num{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:var(--bo);line-height:1;margin-bottom:.75rem;-webkit-text-stroke:1px var(--bos);}
+.paket-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--tm);margin-bottom:6px;letter-spacing:0.01em;}
+.paket-price{font-size:12px;color:var(--g);font-weight:500;letter-spacing:0.06em;margin-bottom:1.25rem;}
+.paket-divider{height:1px;background:var(--bo);margin-bottom:1.25rem;}
+.paket-list{font-size:12px;color:var(--tl);line-height:2.2;font-weight:300;}
+.paket-list li{list-style:none;display:flex;align-items:center;gap:8px;}
+.paket-list li::before{content:'';display:block;width:4px;height:1px;background:var(--g);flex-shrink:0;}
+.paket-arrow{display:inline-flex;align-items:center;gap:8px;margin-top:1.5rem;font-size:11px;color:var(--bm);letter-spacing:0.08em;text-transform:uppercase;font-weight:500;transition:gap .2s;}
+.paket-card:hover .paket-arrow{gap:14px;}
+
+/* WHY */
+.why-bg{background:var(--br);padding:6rem 0;}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;}
+.why-item{padding:2.5rem 2rem;border-right:1px solid rgba(255,255,255,.06);position:relative;}
+.why-item:last-child{border-right:none;}
+.why-icon{font-size:28px;margin-bottom:1.5rem;opacity:.9;}
+.why-num{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:0.14em;color:rgba(255,255,255,.2);margin-bottom:.5rem;}
+.why-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:#fff;margin-bottom:.5rem;line-height:1.3;}
+.why-desc{font-size:12px;color:rgba(255,255,255,.4);line-height:1.8;font-weight:300;}
+
+/* MENU */
+.menu-tabs{display:flex;gap:0;border-bottom:1px solid var(--bo);margin-bottom:3rem;}
+.mtab{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding:12px 24px;color:var(--tl);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s;background:none;font-family:'Inter',sans-serif;border-top:none;border-left:none;border-right:none;}
+.mtab.active,.mtab:hover{color:var(--bm);border-bottom-color:var(--g);}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.5px;background:var(--bo);}
+.mcard{background:var(--cr);padding:0;overflow:hidden;transition:background .2s;cursor:default;}
+.mcard:hover{background:var(--cm);}
+.mcard-img{height:100px;display:flex;align-items:center;justify-content:center;font-size:40px;background:var(--cd);position:relative;}
+.mcard-body{padding:1.1rem 1.25rem;}
+.mcard-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;color:var(--tm);margin-bottom:3px;}
+.mcard-desc{font-size:11px;color:var(--tl);line-height:1.6;font-weight:300;}
+.mcard-tag{display:inline-block;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--g);margin-top:8px;font-weight:500;}
+
+/* KALKULATOR */
+.calc-section{background:var(--cd);padding:6rem 0;}
+.calc-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+.calc-panel{background:var(--cr);border:1px solid var(--bo);padding:2.5rem;}
+.calc-field{margin-bottom:1.75rem;}
+.calc-field:last-child{margin-bottom:0;}
+.calc-field label{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--tl);display:block;margin-bottom:.75rem;font-weight:500;}
+.slider-wrap{display:flex;align-items:center;gap:16px;}
+input[type=range]{flex:1;-webkit-appearance:none;height:1px;background:var(--bos);outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--bm);border:2px solid var(--cr);cursor:pointer;transition:transform .15s;}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.3);}
+.slider-val{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--bm);min-width:50px;text-align:right;}
+.calc-select{width:100%;background:transparent;border:none;border-bottom:1px solid var(--bo);padding:10px 0;font-size:13px;color:var(--tm);font-family:'Inter',sans-serif;cursor:pointer;outline:none;appearance:none;font-weight:300;}
+.calc-select:focus{border-bottom-color:var(--g);}
+.calc-result{background:var(--bm);padding:3rem 2.5rem;text-align:center;position:relative;overflow:hidden;}
+.calc-result::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(200,136,42,.5),transparent);}
+.calc-result-eye{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:1rem;}
+.calc-total{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:#fff;margin-bottom:.5rem;line-height:1;}
+.calc-breakdown{font-size:11px;color:rgba(255,255,255,.4);line-height:2;margin-bottom:2.5rem;font-weight:300;}
+.calc-btn{width:100%;background:var(--g);color:var(--br);border:none;padding:14px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s;}
+.calc-btn:hover{background:var(--gl);}
+
+/* TESTI */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5px;background:var(--bo);}
+.testi-card{background:var(--cr);padding:2.5rem;transition:background .2s;}
+.testi-card:hover{background:var(--cm);}
+.testi-stars{font-size:12px;color:var(--g);letter-spacing:4px;margin-bottom:1.25rem;}
+.testi-quote{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;color:var(--ts);line-height:1.7;margin-bottom:1.75rem;font-style:italic;}
+.testi-footer{display:flex;align-items:center;gap:12px;padding-top:1.25rem;border-top:1px solid var(--bo);}
+.testi-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;letter-spacing:.02em;}
+.testi-name{font-size:13px;font-weight:500;color:var(--tm);}
+.testi-ev{font-size:11px;color:var(--tl);margin-top:1px;font-weight:300;}
+
+/* LOKASI */
+.lokasi-section{background:var(--br);padding:6rem 0;}
+.lokasi-section .sec-eye{color:var(--gl);}
+.lokasi-section .sec-eye::before{background:var(--gl);}
+.lokasi-section .sec-title{color:#fff;}
+.lokasi-section .sec-sub{color:rgba(255,255,255,.4);}
+.lokasi-layout{display:grid;grid-template-columns:1fr 1.7fr;gap:2.5rem;align-items:start;}
+.lokasi-info{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.05);}
+.lokasi-item{background:rgba(255,255,255,.03);padding:1.5rem 1.75rem;display:flex;gap:16px;align-items:flex-start;transition:background .2s;}
+.lokasi-item:hover{background:rgba(255,255,255,.06);}
+.lokasi-ico{width:36px;height:36px;border-radius:var(--rs);background:rgba(200,136,42,.15);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:1px;}
+.lokasi-lbl{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:4px;font-weight:500;}
+.lokasi-val{font-size:13px;color:rgba(255,255,255,.85);font-weight:300;line-height:1.5;}
+.lokasi-btns{display:flex;flex-direction:column;gap:10px;margin-top:1.5rem;}
+.btn-map{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;border-radius:0;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:none;transition:all .2s;border:1px solid transparent;}
+.btn-map-solid{background:var(--g);color:var(--br);}
+.btn-map-solid:hover{background:var(--gl);}
+.btn-map-outline{background:transparent;color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.15);}
+.btn-map-outline:hover{border-color:rgba(255,255,255,.4);color:#fff;}
+.map-embed{border-radius:0;overflow:hidden;height:460px;position:relative;background:#2a2015;}
+.map-embed iframe{width:100%;height:100%;border:0;display:block;filter:sepia(.3) contrast(1.1);}
+.map-overlay{position:absolute;top:20px;left:20px;background:rgba(74,30,8,.92);backdrop-filter:blur(8px);padding:12px 16px;pointer-events:none;}
+.map-overlay-name{font-family:'Cormorant Garamond',serif;font-size:14px;color:#fff;margin-bottom:2px;letter-spacing:0.02em;}
+.map-overlay-sub{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:0.06em;}
+
+/* FORM */
+.form-section{padding:6rem 0;}
+.form-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;align-items:start;}
+.form-left-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--br);margin-bottom:1rem;line-height:1.2;letter-spacing:-0.01em;}
+.form-left-desc{font-size:13px;color:var(--tl);margin-bottom:2.5rem;line-height:1.8;font-weight:300;}
+.cinfo-list{display:flex;flex-direction:column;gap:1px;background:var(--bo);}
+.cinfo-item{background:var(--cr);padding:1.1rem 1.25rem;display:flex;gap:12px;align-items:flex-start;}
+.cinfo-ico{font-size:15px;flex-shrink:0;margin-top:1px;}
+.cinfo-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--tl);margin-bottom:3px;font-weight:500;}
+.cinfo-val{font-size:13px;color:var(--tm);font-weight:400;line-height:1.4;}
+.wa-btn-big{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;padding:14px 24px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;font-family:'Inter',sans-serif;text-decoration:none;margin-top:1.5rem;transition:background .2s;}
+.wa-btn-big:hover{background:#1ebd5a;}
+.form-box{background:var(--cd);padding:2.5rem;}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.f-group{margin-bottom:1.5rem;}
+.f-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--tl);display:block;margin-bottom:.6rem;font-weight:500;}
+.f-input{width:100%;background:transparent;border:none;border-bottom:1px solid var(--bos);padding:10px 0;font-size:13px;color:var(--tm);font-family:'Inter',sans-serif;outline:none;font-weight:300;transition:border-color .2s;}
+.f-input:focus{border-bottom-color:var(--g);}
+textarea.f-input{resize:vertical;min-height:80px;}
+select.f-input{cursor:pointer;appearance:none;}
+.f-submit{width:100%;background:var(--bm);color:#fff;border:none;padding:16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s;margin-top:.5rem;}
+.f-submit:hover{background:var(--br);}
+.f-success{display:none;background:#EAF3DE;color:#27500A;padding:1rem 1.25rem;text-align:center;font-size:12px;letter-spacing:.04em;margin-top:1rem;border-left:2px solid #3B6D11;}
+
+/* FOOTER */
+footer{background:var(--br);padding:5rem 0 2.5rem;}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:4rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:2.5rem;}
+.f-logo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:#fff;letter-spacing:.05em;margin-bottom:.75rem;}
+.f-logo span{color:var(--gl);}
+.f-desc{font-size:12px;color:rgba(255,255,255,.35);line-height:1.9;max-width:260px;font-weight:300;}
+.f-col-title{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1.25rem;font-weight:500;}
+.f-link{display:block;font-size:12px;color:rgba(255,255,255,.5);margin-bottom:.75rem;text-decoration:none;transition:color .2s;font-weight:300;}
+.f-link:hover{color:var(--gl);}
+.f-bottom{text-align:center;font-size:11px;color:rgba(255,255,255,.2);letter-spacing:.06em;}
+
+/* FLOATING WA */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:200;background:#25D366;color:#fff;border:none;border-radius:var(--rp);padding:13px 22px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:8px;text-decoration:none;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 24px rgba(37,211,102,.3);}
+.wa-float:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(37,211,102,.35);}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal-left.visible{opacity:1;transform:none;}
+.reveal-right{opacity:0;transform:translateX(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal-right.visible{opacity:1;transform:none;}
+
+/* HERO ANIM */
+.ha1{opacity:0;animation:fadeUp .9s ease .1s forwards;}
+.ha2{opacity:0;animation:fadeUp .9s ease .25s forwards;}
+.ha3{opacity:0;animation:fadeUp .9s ease .4s forwards;}
+.ha4{opacity:0;animation:fadeUp .9s ease .55s forwards;}
+.ha5{opacity:0;animation:fadeUp .9s ease .7s forwards;}
+.ha6{opacity:0;animation:fadeUp .9s ease .85s forwards;}
+
+/* ── RESPONSIVE ── */
+
+/* Tablet landscape (≤1024px) */
+@media(max-width:1024px){
+  .hero-inner{gap:3rem;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2.5rem;}
+  .footer-top > div:first-child{grid-column:1/-1;}
+  .paket-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .calc-layout{gap:2rem;}
+  .lokasi-layout{gap:2rem;}
+}
+
+/* Tablet portrait (≤900px) */
+@media(max-width:900px){
+  /* NAV */
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:absolute;top:68px;left:0;right:0;
+    background:rgba(251,245,234,.98);backdrop-filter:blur(16px);
+    padding:1.25rem 1.5rem 1.75rem;gap:0;
+    border-bottom:1px solid var(--bo);
+  }
+  .nav-links.open li{border-bottom:1px solid var(--bo);}
+  .nav-links.open li:last-child{border-bottom:none;padding-top:.75rem;}
+  .nav-links.open a{display:block;padding:.75rem 0;color:var(--ts) !important;font-size:14px;letter-spacing:.04em;}
+  .nav-links.open .nav-cta{display:inline-block;padding:10px 24px;margin-top:.25rem;}
+
+  /* HERO */
+  .hero{padding:90px 1.5rem 4rem;min-height:auto;}
+  .hero-inner{grid-template-columns:1fr;gap:0;}
+  .hero-visual{display:none;}
+  .hero h1{font-size:clamp(36px,8vw,52px);}
+  .hero-desc{max-width:100%;}
+  .scroll-ind{display:none;}
+
+  /* GENERAL */
+  .wrap{padding:0 1.25rem;}
+  .section{padding:4rem 0;}
+  .why-bg,.calc-section,.lokasi-section,.form-section{padding:4rem 0;}
+  .sec-title{font-size:clamp(26px,6vw,38px);}
+
+  /* PAKET */
+  .paket-grid{grid-template-columns:1fr 1fr;gap:1.5px;}
+
+  /* WHY */
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .why-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.07);padding:2rem 1.5rem;}
+  .why-item:nth-child(odd){border-right:1px solid rgba(255,255,255,.07);}
+
+  /* MENU */
+  .menu-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
+  .menu-tabs{gap:0;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;}
+  .menu-tabs::-webkit-scrollbar{display:none;}
+  .mtab{flex-shrink:0;padding:10px 16px;font-size:10px;}
+
+  /* KALKULATOR */
+  .calc-layout{grid-template-columns:1fr;gap:2rem;}
+  .calc-result{padding:2rem 1.5rem;}
+
+  /* LOKASI */
+  .lokasi-layout{grid-template-columns:1fr;gap:1.5rem;}
+  .map-embed{height:280px;}
+  .lokasi-btns{flex-direction:row;flex-wrap:wrap;gap:8px;}
+  .btn-map{flex:1;min-width:140px;font-size:10px;padding:11px 12px;}
+
+  /* TESTIMONIAL */
+  .testi-grid{grid-template-columns:1fr;}
+
+  /* FORM */
+  .form-layout{grid-template-columns:1fr;gap:2.5rem;}
+  .f-row{grid-template-columns:1fr;}
+
+  /* FOOTER */
+  .footer-top{grid-template-columns:1fr;gap:2rem;}
+}
+
+/* Mobile (≤640px) */
+@media(max-width:640px){
+  /* NAV */
+  .nav-inner{padding:0 1.25rem;height:60px;}
+
+  /* HERO */
+  .hero{padding:80px 1.25rem 3.5rem;}
+  .hero h1{font-size:clamp(32px,9vw,44px);line-height:1.1;}
+  .hero-desc{font-size:13px;}
+  .btn-gold,.btn-ghost{padding:12px 24px;font-size:12px;}
+  .hero-actions{gap:10px;}
+  .hero-eyebrow{font-size:9px;}
+
+  /* GENERAL */
+  .wrap{padding:0 1rem;}
+  .section{padding:3rem 0;}
+  .why-bg,.calc-section,.lokasi-section,.form-section{padding:3rem 0;}
+  .sec-eye{font-size:9px;}
+  .sec-sub{font-size:12px;margin-bottom:2.5rem;}
+
+  /* PAKET */
+  .paket-grid{grid-template-columns:1fr;gap:1.5px;}
+  .paket-card{padding:1.5rem 1.25rem;}
+  .paket-num{font-size:36px;}
+  .paket-name{font-size:18px;}
+
+  /* WHY */
+  .why-grid{grid-template-columns:1fr;}
+  .why-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.07);padding:1.75rem 1.25rem;}
+  .why-item:nth-child(odd){border-right:none;}
+
+  /* MENU */
+  .menu-grid{grid-template-columns:1fr 1fr;gap:1.5px;}
+  .mcard-img{height:80px;font-size:32px;}
+  .mcard-body{padding:.85rem 1rem;}
+  .mcard-name{font-size:14px;}
+  .mcard-desc{display:none;}
+
+  /* KALKULATOR */
+  .calc-panel{padding:1.75rem 1.25rem;}
+  .calc-total{font-size:36px;}
+  .calc-result{padding:1.75rem 1.25rem;}
+  .slider-val{font-size:20px;}
+
+  /* LOKASI */
+  .lokasi-info{gap:0;}
+  .lokasi-item{padding:1.25rem 1rem;}
+  .map-embed{height:240px;}
+  .lokasi-btns{flex-direction:column;gap:8px;}
+  .btn-map{width:100%;font-size:11px;padding:13px 16px;}
+  .map-overlay{top:12px;left:12px;padding:8px 12px;}
+  .map-overlay-name{font-size:12px;}
+
+  /* TESTI */
+  .testi-card{padding:1.75rem 1.25rem;}
+  .testi-quote{font-size:15px;}
+
+  /* FORM */
+  .form-box{padding:1.75rem 1.25rem;}
+  .f-group{margin-bottom:1.25rem;}
+  .cinfo-list{gap:0;}
+
+  /* FOOTER */
+  .footer-top{padding-bottom:2rem;gap:1.75rem;}
+  .f-logo{font-size:22px;}
+  .f-desc{max-width:100%;}
+
+  /* WA FLOAT */
+  .wa-float{bottom:16px;right:16px;padding:11px 18px;font-size:12px;}
+
+  /* MARQUEE */
+  .marquee-item{font-size:10px;padding:0 20px;gap:14px;}
+}
+
+/* Small mobile (≤400px) */
+@media(max-width:400px){
+  .hero h1{font-size:30px;}
+  .menu-grid{grid-template-columns:1fr;}
+  .mcard{display:flex;flex-direction:row;align-items:center;}
+  .mcard-img{height:70px;width:70px;min-width:70px;font-size:28px;}
+  .mcard-body{padding:.75rem 1rem;}
+  .btn-gold,.btn-ghost{width:100%;text-align:center;}
+  .hero-actions{flex-direction:column;}
+  .paket-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">Kartiasa</div>
+  <div class="loader-sub">Masakan Melayu Sambas</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">K<span>✦</span>artiasa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#paket">Paket</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#kalkulator">Estimasi Harga</a></li>
+      <li><a href="#ulasan">Ulasan</a></li>
+      <li><a href="#lokasi">Lokasi</a></li>
+      <li><a href="#pesan" class="nav-cta">Pesan Sekarang</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-base"></div>
+  <div class="hero-bg-slash"></div>
+  <div class="hero-bg-vignette"></div>
+  <div class="hero-bg-bloom"></div>
+  <div class="hero-bg-bloom2"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-ring hero-ring-1"></div>
+  <div class="hero-ring hero-ring-2"></div>
+  <div class="hero-ring hero-ring-3"></div>
+  <div class="hero-line-accent"></div>
+  <!-- Batik ornament bottom-left -->
+  <svg class="hero-ornament-svg hero-ornament-bl" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="none" stroke="rgba(200,136,42,0.18)" stroke-width="0.8">
+      <circle cx="80" cy="80" r="75"/><circle cx="80" cy="80" r="55"/><circle cx="80" cy="80" r="35"/>
+      <circle cx="80" cy="80" r="15"/>
+      <line x1="80" y1="5" x2="80" y2="155"/><line x1="5" y1="80" x2="155" y2="80"/>
+      <line x1="27" y1="27" x2="133" y2="133"/><line x1="133" y1="27" x2="27" y2="133"/>
+      <polygon points="80,20 95,65 140,65 105,90 120,135 80,110 40,135 55,90 20,65 65,65" stroke-width="0.5"/>
+    </g>
+  </svg>
+  <!-- Batik ornament top-right -->
+  <svg class="hero-ornament-svg hero-ornament-tr" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="none" stroke="rgba(200,136,42,0.12)" stroke-width="0.7">
+      <rect x="10" y="10" width="100" height="100" rx="4"/>
+      <rect x="25" y="25" width="70" height="70" rx="2"/>
+      <rect x="40" y="40" width="40" height="40" rx="1"/>
+      <circle cx="60" cy="60" r="12"/>
+      <line x1="60" y1="10" x2="60" y2="110"/>
+      <line x1="10" y1="60" x2="110" y2="60"/>
+      <circle cx="10" cy="10" r="3"/><circle cx="110" cy="10" r="3"/>
+      <circle cx="10" cy="110" r="3"/><circle cx="110" cy="110" r="3"/>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow ha1">Catering Kantor · Melayu Sambas</div>
+      <h1 class="ha2">Makan siang <em>lezat</em><br>untuk tim<br>kantormu</h1>
+      <p class="hero-desc ha3">Catering makan siang dengan masakan Melayu Sambas yang otentik. Mulai Rp 25.000/orang, antar langsung ke kantormu di Ngabang dan sekitarnya.</p>
+      <div class="hero-actions ha4">
+        <a href="#pesan" class="btn-gold">Pesan Sekarang</a>
+        <a href="#kalkulator" class="btn-ghost">Hitung Estimasi</a>
+      </div>
+    </div>
+    <div class="hero-visual ha5">
+      <div class="hv-main">
+        <div class="hv-icon">🍱</div>
+        <div class="hv-label">Tersedia 3 pilihan paket</div>
+        <div class="hv-val">Rp 25.000 · Rp 30.000 · Rp 35.000</div>
+      </div>
+      <div class="hv-main">
+        <div class="hv-icon">🏢</div>
+        <div class="hv-label">Khusus melayani</div>
+        <div class="hv-val">Catering Makan Siang Kantor</div>
+      </div>
+      <div class="hv-grid ha6">
+        <div class="hv-stat"><div class="hv-stat-num">3</div><div class="hv-stat-lbl">Pilihan paket</div></div>
+        <div class="hv-stat"><div class="hv-stat-num">25rb</div><div class="hv-stat-lbl">Mulai dari</div></div>
+        <div class="hv-stat"><div class="hv-stat-num">4.9★</div><div class="hv-stat-lbl">Rating</div></div>
+        <div class="hv-stat"><div class="hv-stat-num">10+</div><div class="hv-stat-lbl">Tahun pengalaman</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item">Catering Kantor <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Masakan Melayu Sambas <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Paket mulai Rp 25.000 <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Halal & Higienis <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Antar ke Lokasi <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Ngabang, Kalimantan Barat <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Nasi + Lauk + Buah <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Bumbu Khas Melayu <span class="marquee-dot"></span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item">Catering Kantor <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Masakan Melayu Sambas <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Paket mulai Rp 25.000 <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Halal & Higienis <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Antar ke Lokasi <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Ngabang, Kalimantan Barat <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Nasi + Lauk + Buah <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Bumbu Khas Melayu <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- PAKET -->
+<section id="paket" class="section">
+  <div class="wrap">
+    <div class="sec-eye reveal">Paket Catering</div>
+    <h2 class="sec-title reveal">Paket makan siang<br>untuk acara kantor</h2>
+    <p class="sec-sub reveal">Tersedia 3 pilihan paket sesuai kebutuhan. Semua sudah termasuk nasi, lauk, dan buah. Antar ke lokasi kantor kamu.</p>
+    <div class="paket-grid reveal" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 860px;">
+      <div class="paket-card" onclick="pesanPaket('Paket Hemat')">
+        <span class="paket-tag">Paket 01</span>
+        <div class="paket-num">01</div>
+        <div class="paket-name">Paket Hemat</div>
+        <div class="paket-price">Rp 25.000 / orang</div>
+        <div class="paket-divider"></div>
+        <ul class="paket-list">
+          <li>Nasi putih</li>
+          <li>Sayur</li>
+          <li>1 lauk pilihan</li>
+          <li>Buah</li>
+        </ul>
+        <div class="paket-arrow">Pilih paket →</div>
+      </div>
+      <div class="paket-card featured" onclick="pesanPaket('Paket Standar')">
+        <span class="paket-tag" style="color:var(--bm);">✦ Paling diminati</span>
+        <div class="paket-num">02</div>
+        <div class="paket-name">Paket Standar</div>
+        <div class="paket-price">Rp 30.000 / orang</div>
+        <div class="paket-divider"></div>
+        <ul class="paket-list">
+          <li>Nasi putih</li>
+          <li>Sayur</li>
+          <li>Ayam</li>
+          <li>2 gorengan</li>
+          <li>Buah</li>
+        </ul>
+        <div class="paket-arrow">Pilih paket →</div>
+      </div>
+      <div class="paket-card" onclick="pesanPaket('Paket Lengkap')">
+        <span class="paket-tag">Paket 03</span>
+        <div class="paket-num">03</div>
+        <div class="paket-name">Paket Lengkap</div>
+        <div class="paket-price">Rp 35.000 / orang</div>
+        <div class="paket-divider"></div>
+        <ul class="paket-list">
+          <li>Nasi putih</li>
+          <li>Sayur</li>
+          <li>Telur</li>
+          <li>1 lauk pilihan</li>
+          <li>Gorengan tahu / tempe</li>
+          <li>Buah</li>
+        </ul>
+        <div class="paket-arrow">Pilih paket →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<div class="why-bg">
+  <div class="wrap">
+    <div class="sec-eye reveal" style="color:var(--gl);">Mengapa Kartiasa?</div>
+    <h2 class="sec-title reveal" style="color:#fff;">Beda dari yang lain</h2>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="why-icon">🍽️</div>
+        <div class="why-num">01</div>
+        <div class="why-title">Resep turun-temurun</div>
+        <div class="why-desc">Cita rasa otentik Melayu Sambas yang dijaga keasliannya dari generasi ke generasi, tidak bisa ditemukan di tempat lain.</div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">🌿</div>
+        <div class="why-num">02</div>
+        <div class="why-title">Bahan segar harian</div>
+        <div class="why-desc">Kami memilih sendiri bahan-bahan segar setiap pagi dari pasar lokal agar kualitas rasa dan higienitas selalu terjaga.</div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">🚐</div>
+        <div class="why-num">03</div>
+        <div class="why-title">Antar ke lokasi</div>
+        <div class="why-desc">Tim kami datang langsung ke tempat acaramu lengkap dengan peralatan masak, saji, dan pramusaji yang berpengalaman.</div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">✅</div>
+        <div class="why-num">04</div>
+        <div class="why-title">Halal & higienis</div>
+        <div class="why-desc">Semua masakan dimasak dengan peralatan bersih, bahan halal, dan memenuhi standar higienitas yang ketat untuk keamanan tamu.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu" class="section">
+  <div class="wrap">
+    <div class="sec-eye reveal">Hidangan Kami</div>
+    <h2 class="sec-title reveal">Menu andalan Kartiasa</h2>
+    <p class="sec-sub reveal">Pilihan hidangan otentik Melayu Sambas yang bisa disesuaikan dengan paket dan tema acaramu.</p>
+    <div class="menu-tabs reveal">
+      <button class="mtab active" onclick="filterMenu(this,'semua')">Semua</button>
+      <button class="mtab" onclick="filterMenu(this,'ayam')">Ayam</button>
+      <button class="mtab" onclick="filterMenu(this,'daging')">Daging</button>
+      <button class="mtab" onclick="filterMenu(this,'ikan')">Ikan & Seafood</button>
+      <button class="mtab" onclick="filterMenu(this,'sayur')">Sayur & Pelengkap</button>
+      <button class="mtab" onclick="filterMenu(this,'snack')">Minuman</button>
+    </div>
+    <div class="menu-grid reveal" id="menuGrid">
+
+      <!-- AYAM -->
+      <div class="mcard" data-cat="ayam"><div class="mcard-img" style="background:#FFF3E0;">🍗</div><div class="mcard-body"><div class="mcard-name">Ayam Goreng Bumbu Kuning</div><div class="mcard-desc">Ayam kampung goreng renyah berbumbu kunyit dan kemiri khas Melayu</div><div class="mcard-tag">Ayam</div></div></div>
+      <div class="mcard" data-cat="ayam"><div class="mcard-img" style="background:#FFF0DC;">🍗</div><div class="mcard-body"><div class="mcard-name">Ayam Bakar Kecap</div><div class="mcard-desc">Ayam bakar kecap manis dengan rempah serai dan daun jeruk</div><div class="mcard-tag">Ayam</div></div></div>
+      <div class="mcard" data-cat="ayam"><div class="mcard-img" style="background:#FFF5E6;">🥘</div><div class="mcard-body"><div class="mcard-name">Gulai Ayam Melayu</div><div class="mcard-desc">Kuah santan kental kunyit dengan rempah lengkap khas Sambas</div><div class="mcard-tag">Ayam</div></div></div>
+      <div class="mcard" data-cat="ayam"><div class="mcard-img" style="background:#FFEDE0;">🫕</div><div class="mcard-body"><div class="mcard-name">Opor Ayam</div><div class="mcard-desc">Ayam kuah santan putih gurih dengan lengkuas dan serai</div><div class="mcard-tag">Ayam</div></div></div>
+      <div class="mcard" data-cat="ayam"><div class="mcard-img" style="background:#FFF0E6;">🍛</div><div class="mcard-body"><div class="mcard-name">Ayam Masak Merah</div><div class="mcard-desc">Ayam masak cabai merah tomat dengan bumbu Melayu yang pedas gurih</div><div class="mcard-tag">Ayam</div></div></div>
+
+      <!-- DAGING -->
+      <div class="mcard" data-cat="daging"><div class="mcard-img" style="background:#FFF0EC;">🥩</div><div class="mcard-body"><div class="mcard-name">Rendang Daging</div><div class="mcard-desc">Daging sapi dimasak berjam-jam dengan kelapa sangrai dan rempah lengkap</div><div class="mcard-tag">Daging</div></div></div>
+      <div class="mcard" data-cat="daging"><div class="mcard-img" style="background:#FFF3EE;">🍖</div><div class="mcard-body"><div class="mcard-name">Semur Daging</div><div class="mcard-desc">Daging sapi masak kecap cengkeh pala, coklat pekat dan harum</div><div class="mcard-tag">Daging</div></div></div>
+      <div class="mcard" data-cat="daging"><div class="mcard-img" style="background:#FDECEA;">🫕</div><div class="mcard-body"><div class="mcard-name">Gulai Sapi</div><div class="mcard-desc">Daging sapi empuk dalam kuah gulai santan rempah Melayu</div><div class="mcard-tag">Daging</div></div></div>
+      <div class="mcard" data-cat="daging"><div class="mcard-img" style="background:#FFF0F0;">🍢</div><div class="mcard-body"><div class="mcard-name">Sate Sapi</div><div class="mcard-desc">Sate sapi bumbu kacang Melayu disajikan dengan lontong dan bawang iris</div><div class="mcard-tag">Daging</div></div></div>
+
+      <!-- IKAN & SEAFOOD -->
+      <div class="mcard" data-cat="ikan"><div class="mcard-img" style="background:#E8F5F0;">🐟</div><div class="mcard-body"><div class="mcard-name">Ikan Goreng Kuning</div><div class="mcard-desc">Ikan patin atau nila goreng bumbu kunyit bawang, garing dan gurih</div><div class="mcard-tag">Ikan & Seafood</div></div></div>
+      <div class="mcard" data-cat="ikan"><div class="mcard-img" style="background:#E0F5F0;">🐟</div><div class="mcard-body"><div class="mcard-name">Ikan Asam Pedas</div><div class="mcard-desc">Ikan patin kuah asam segar pedas — hidangan ikonik Melayu Sambas</div><div class="mcard-tag">Ikan & Seafood</div></div></div>
+      <div class="mcard" data-cat="ikan"><div class="mcard-img" style="background:#E8F8F0;">🐟</div><div class="mcard-body"><div class="mcard-name">Ikan Bakar Sambal</div><div class="mcard-desc">Ikan bakar sambal kecap dengan tomat dan daun kemangi segar</div><div class="mcard-tag">Ikan & Seafood</div></div></div>
+      <div class="mcard" data-cat="ikan"><div class="mcard-img" style="background:#E8F5EC;">🦐</div><div class="mcard-body"><div class="mcard-name">Udang Balado</div><div class="mcard-desc">Udang segar tumis sambal merah pedas gurih khas Melayu</div><div class="mcard-tag">Ikan & Seafood</div></div></div>
+      <div class="mcard" data-cat="ikan"><div class="mcard-img" style="background:#E0F7F4;">🐙</div><div class="mcard-body"><div class="mcard-name">Cumi Masak Hitam</div><div class="mcard-desc">Cumi dimasak tinta sendiri dengan bawang merah dan cabai rawit</div><div class="mcard-tag">Ikan & Seafood</div></div></div>
+
+      <!-- SAYUR & PELENGKAP -->
+      <div class="mcard" data-cat="sayur"><div class="mcard-img" style="background:#F1F8E9;">🥬</div><div class="mcard-body"><div class="mcard-name">Sayur Lodeh</div><div class="mcard-desc">Sayuran segar kuah santan gurih ringan, pelengkap wajib setiap makan</div><div class="mcard-tag">Sayur</div></div></div>
+      <div class="mcard" data-cat="sayur"><div class="mcard-img" style="background:#E8F5E9;">🥦</div><div class="mcard-body"><div class="mcard-name">Tumis Kangkung Belacan</div><div class="mcard-desc">Kangkung tumis belacan bawang putih cabai — ciri khas masakan Melayu</div><div class="mcard-tag">Sayur</div></div></div>
+      <div class="mcard" data-cat="sayur"><div class="mcard-img" style="background:#FFFDE7;">🥚</div><div class="mcard-body"><div class="mcard-name">Telur Balado</div><div class="mcard-desc">Telur rebus dibalut sambal merah pedas manis khas rumahan</div><div class="mcard-tag">Sayur</div></div></div>
+      <div class="mcard" data-cat="sayur"><div class="mcard-img" style="background:#FFF8E1;">🥚</div><div class="mcard-body"><div class="mcard-name">Telur Dadar Melayu</div><div class="mcard-desc">Telur dadar tipis gurih dengan bawang, cabai hijau, dan daun bawang</div><div class="mcard-tag">Sayur</div></div></div>
+      <div class="mcard" data-cat="sayur"><div class="mcard-img" style="background:#F3E5F5;">🫘</div><div class="mcard-body"><div class="mcard-name">Tempe & Tahu Goreng</div><div class="mcard-desc">Goreng kuning renyah, pelengkap sederhana yang selalu ada tiap hari</div><div class="mcard-tag">Sayur</div></div></div>
+      <div class="mcard" data-cat="sayur"><div class="mcard-img" style="background:#FFF9E6;">🌶️</div><div class="mcard-body"><div class="mcard-name">Sambal Belacan</div><div class="mcard-desc">Sambal segar khas Melayu dari cabai rawit, tomat, dan terasi pilihan</div><div class="mcard-tag">Sayur</div></div></div>
+
+      <!-- SNACK & MINUMAN -->
+      <div class="mcard" data-cat="snack"><div class="mcard-img" style="background:#FFF8E1;">🍵</div><div class="mcard-body"><div class="mcard-name">Teh Panas</div><div class="mcard-desc">Teh hangat manis sederhana, cocok menemani makan siang</div><div class="mcard-tag">Minuman</div></div></div>
+      <div class="mcard" data-cat="snack"><div class="mcard-img" style="background:#E3F2FD;">🧊</div><div class="mcard-body"><div class="mcard-name">Es Teh</div><div class="mcard-desc">Teh manis dingin menyegarkan, favorit semua kalangan</div><div class="mcard-tag">Minuman</div></div></div>
+      <div class="mcard" data-cat="snack"><div class="mcard-img" style="background:#E8F4FD;">💧</div><div class="mcard-body"><div class="mcard-name">Es Tawar</div><div class="mcard-desc">Air putih dingin segar, pelengkap wajib setiap sajian</div><div class="mcard-tag">Minuman</div></div></div>
+      <div class="mcard" data-cat="snack"><div class="mcard-img" style="background:#FFF9C4;">🍊</div><div class="mcard-body"><div class="mcard-name">Es Jeruk</div><div class="mcard-desc">Jeruk peras segar dengan es, manis asam alami menyegarkan</div><div class="mcard-tag">Minuman</div></div></div>
+      <div class="mcard" data-cat="snack"><div class="mcard-img" style="background:#EFEBE9;">☕</div><div class="mcard-body"><div class="mcard-name">Kopi Panas</div><div class="mcard-desc">Kopi tubruk atau susu, harum dan kuat cocok untuk tamu pagi</div><div class="mcard-tag">Minuman</div></div></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- KALKULATOR -->
+<section id="kalkulator" class="calc-section">
+  <div class="wrap">
+    <div class="sec-eye reveal">Estimasi Biaya</div>
+    <h2 class="sec-title reveal">Hitung biaya catering<br>acaramu sekarang</h2>
+    <p class="sec-sub reveal">Sesuaikan slider dengan kebutuhanmu. Harga final dikonfirmasi setelah konsultasi dengan kami.</p>
+    <div class="calc-layout">
+      <div class="calc-panel reveal-left">
+        <div class="calc-field">
+          <label>Jumlah porsi</label>
+          <div class="slider-wrap">
+            <input type="range" min="10" max="200" value="50" step="5" id="sliderPorsi" oninput="hitungHarga()">
+            <span class="slider-val" id="valPorsi">50</span>
+          </div>
+        </div>
+        <div class="calc-field">
+          <label>Pilih paket</label>
+          <select class="calc-select" id="selPaket" onchange="hitungHarga()">
+            <option value="25000">Paket Hemat — Rp 25.000/orang</option>
+            <option value="30000" selected>Paket Standar — Rp 30.000/orang</option>
+            <option value="35000">Paket Lengkap — Rp 35.000/orang</option>
+          </select>
+        </div>
+        <div style="background:rgba(107,47,10,0.07);border-left:3px solid var(--g);padding:1rem 1.1rem;margin-top:.5rem;border-radius:0 var(--rs) var(--rs) 0;">
+          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--g);font-weight:600;margin-bottom:.5rem;">Info Pengiriman</div>
+          <div style="font-size:13px;color:var(--ts);line-height:2;font-weight:400;">
+            🚐 Bisa diantar jika ada yang mengantar<br>
+            🏠 Bisa ambil sendiri di lokasi kami
+          </div>
+          <div style="font-size:11px;color:var(--tl);margin-top:.4rem;">* Konfirmasi metode pengambilan saat pesan</div>
+        </div>
+      </div>
+      <div class="calc-result reveal-right">
+        <div class="calc-result-eye">Estimasi total biaya</div>
+        <div class="calc-total" id="totalHarga">Rp 8.650.000</div>
+        <div class="calc-breakdown" id="breakdownHarga">
+          150 porsi × Rp 55.000 = Rp 8.250.000<br>
+          Pengiriman = Rp 100.000<br>
+          Pramusaji = Rp 300.000
+        </div>
+        <button class="calc-btn" onclick="document.getElementById('pesan').scrollIntoView({behavior:'smooth'})">
+          Lanjut Pesan Sekarang →
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section id="ulasan" class="section">
+  <div class="wrap">
+    <div class="sec-eye reveal">Ulasan Pelanggan</div>
+    <h2 class="sec-title reveal">Kata mereka tentang<br>Kartiasa</h2>
+    <p class="sec-sub reveal">Lebih dari 200 acara sukses. Kepercayaan pelanggan adalah motivasi terbesar kami.</p>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"Alhamdulillah, catering pernikahan kami benar-benar memuaskan. Tamu sampai nambah berkali-kali — masakannya enak dan porsinya melimpah!"</div>
+        <div class="testi-footer">
+          <div class="testi-av" style="background:#FDF0E0;color:#854F0B;">SR</div>
+          <div><div class="testi-name">Sari Rahmawati</div><div class="testi-ev">Resepsi Pernikahan · 300 tamu</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"Acara khitan anak saya berjalan sangat lancar. Pelayanannya ramah dan tepat waktu. Masakan Melayu Sambas-nya otentik banget, beda dari yang lain!"</div>
+        <div class="testi-footer">
+          <div class="testi-av" style="background:#E8F5E9;color:#27500A;">BH</div>
+          <div><div class="testi-name">Budi Hartono</div><div class="testi-ev">Khitan · 150 tamu</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"Kami rutin pakai Kartiasa untuk makan siang kantor. Harga terjangkau, menu selalu bervariasi, dan tepat waktu. Seluruh tim kantor sangat puas!"</div>
+        <div class="testi-footer">
+          <div class="testi-av" style="background:#E6F1FB;color:#185FA5;">DP</div>
+          <div><div class="testi-name">Dina Puspita</div><div class="testi-ev">Makan Siang Kantor · Rutin mingguan</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOKASI -->
+<section id="lokasi" class="lokasi-section">
+  <div class="wrap">
+    <div class="sec-eye reveal">Temukan Kami</div>
+    <h2 class="sec-title reveal">Lokasi Kartiasa Catering</h2>
+    <p class="sec-sub reveal">Kami berlokasi di Ngabang, Kabupaten Landak, Kalimantan Barat — mudah dijangkau dari pusat kota.</p>
+    <div class="lokasi-layout">
+      <div class="reveal-left">
+        <div class="lokasi-info">
+          <div class="lokasi-item">
+            <div class="lokasi-ico">📍</div>
+            <div>
+              <div class="lokasi-lbl">Alamat lengkap</div>
+              <div class="lokasi-val">Hilir Kantor, Kec. Ngabang<br>Kab. Landak, Kalimantan Barat 79357</div>
+            </div>
+          </div>
+          <div class="lokasi-item">
+            <div class="lokasi-ico">🕐</div>
+            <div>
+              <div class="lokasi-lbl">Jam operasional</div>
+              <div class="lokasi-val">Setiap hari · 08.00 – 21.00 WIB</div>
+            </div>
+          </div>
+          <div class="lokasi-item">
+            <div class="lokasi-ico">🚐</div>
+            <div>
+              <div class="lokasi-lbl">Pengiriman</div>
+              <div class="lokasi-val">Bisa diantar jika ada yang mengantar · Bisa ambil sendiri di tempat kami</div>
+            </div>
+          </div>
+          <div class="lokasi-item">
+            <div class="lokasi-ico">📱</div>
+            <div>
+              <div class="lokasi-lbl">WhatsApp</div>
+              <div class="lokasi-val">0823-5165-7825</div>
+            </div>
+          </div>
+          <div class="lokasi-item">
+            <div class="lokasi-ico">🗺️</div>
+            <div>
+              <div class="lokasi-lbl">Google Plus Code</div>
+              <div class="lokasi-val" style="font-family:monospace;letter-spacing:.08em;">9WVW+89V · Ngabang</div>
+            </div>
+          </div>
+        </div>
+        <div class="lokasi-btns">
+          <a href="https://www.google.com/maps/search/?api=1&query=0.3984,109.9289" target="_blank" class="btn-map btn-map-solid">
+            🗺️ &nbsp;Buka di Google Maps
+          </a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=0.3984,109.9289" target="_blank" class="btn-map btn-map-outline">
+            🧭 &nbsp;Petunjuk Arah ke Sini
+          </a>
+          <a href="https://www.openstreetmap.org/?mlat=0.3984&mlon=109.9289#map=17/0.3984/109.9289" target="_blank" class="btn-map btn-map-outline">
+            🌐 &nbsp;Lihat di OpenStreetMap
+          </a>
+        </div>
+      </div>
+      <div class="map-embed reveal-right">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=109.9189%2C0.3884%2C109.9389%2C0.4084&layer=mapnik&marker=0.3984%2C109.9289"
+          width="100%"
+          height="100%"
+          style="border:0;display:block;filter:sepia(.25) contrast(1.05) brightness(.95);"
+          allowfullscreen=""
+          loading="lazy"
+          title="Lokasi Kartiasa Catering — Ngabang, Kalimantan Barat">
+        </iframe>
+        <div class="map-overlay">
+          <div class="map-overlay-name">Kartiasa Catering</div>
+          <div class="map-overlay-sub">Ngabang · Kalimantan Barat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="pesan" class="form-section">
+  <div class="wrap">
+    <div class="form-layout">
+      <div class="reveal-left">
+        <div class="sec-eye">Hubungi Kami</div>
+        <div class="form-left-title">Siap mewujudkan<br>acara impianmu</div>
+        <div class="form-left-desc">Isi form pemesanan dan kami akan menghubungi kamu via WhatsApp dalam 1×24 jam untuk konfirmasi dan diskusi menu secara detail.</div>
+        <div class="cinfo-list">
+          <div class="cinfo-item">
+            <div class="cinfo-ico">📍</div>
+            <div><div class="cinfo-lbl">Alamat</div><div class="cinfo-val">Hilir Kantor, Kec. Ngabang, Kab. Landak, Kalbar 79357</div></div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-ico">🕐</div>
+            <div><div class="cinfo-lbl">Jam operasional</div><div class="cinfo-val">Setiap hari, 08.00 – 21.00 WIB</div></div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-ico">🚐</div>
+            <div><div class="cinfo-lbl">Pengiriman</div><div class="cinfo-val">Bisa diantar jika ada yang mengantar, atau ambil sendiri di tempat kami</div></div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-ico">📱</div>
+            <div><div class="cinfo-lbl">WhatsApp</div><div class="cinfo-val">0823-5165-7825</div></div>
+          </div>
+        </div>
+        <a href="https://wa.me/6282351657825" class="wa-btn-big" target="_blank">
+          💬 &nbsp;Chat WhatsApp Langsung
+        </a>
+      </div>
+      <div class="form-box reveal-right">
+        <div class="f-row">
+          <div class="f-group"><label class="f-label">Nama lengkap *</label><input type="text" class="f-input" id="fNama" placeholder="Nama kamu"></div>
+          <div class="f-group"><label class="f-label">Nomor WhatsApp *</label><input type="text" class="f-input" id="fWa" placeholder="08xx-xxxx-xxxx"></div>
+        </div>
+        <div class="f-group"><label class="f-label">Pilih paket *</label>
+          <select class="f-input" id="fAcara">
+            <option value="">Pilih paket...</option>
+            <option>Paket Hemat — Rp 25.000/orang</option>
+            <option>Paket Standar — Rp 30.000/orang</option>
+            <option>Paket Lengkap — Rp 35.000/orang</option>
+          </select>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label class="f-label">Tanggal acara *</label><input type="date" class="f-input" id="fTanggal"></div>
+          <div class="f-group"><label class="f-label">Jumlah tamu (porsi) *</label><input type="number" class="f-input" id="fPorsi" placeholder="Contoh: 150"></div>
+        </div>
+        <div class="f-group"><label class="f-label">Pengambilan</label>
+          <select class="f-input" id="fAntar">
+            <option value="">Pilih metode pengambilan...</option>
+            <option>Diantar ke lokasi (jika ada pengantar)</option>
+            <option>Ambil sendiri di tempat kami</option>
+          </select>
+        </div>
+        <div class="f-group"><label class="f-label">Catatan tambahan</label><textarea class="f-input" id="fCatatan" placeholder="Permintaan menu khusus, alergi, dll..."></textarea></div>
+        <div style="background:#FBF0E0;border:1px solid rgba(107,47,10,0.15);border-radius:var(--rs);padding:1rem 1.1rem;margin-bottom:1.25rem;">
+          <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--bm);font-weight:600;margin-bottom:.5rem;">⚠️ Penting sebelum memesan</div>
+          <div style="font-size:12.5px;color:var(--ts);line-height:1.9;">
+            Setelah klik <strong>Kirim Pemesanan</strong>, kamu akan diarahkan ke WhatsApp kami untuk konfirmasi.<br>
+            Pesanan baru diproses setelah:<br>
+            &nbsp;&nbsp;📍 <strong>Datang langsung</strong> ke tempat kami, <em>atau</em><br>
+            &nbsp;&nbsp;💳 <strong>DP 50%</strong> dari total pesanan sudah diterima
+          </div>
+        </div>
+        <button class="f-submit" onclick="kirimForm()">Kirim Pemesanan via WhatsApp →</button>
+        <div class="f-success" id="successMsg">✓ Mengarahkan ke WhatsApp... Silakan kirim pesan yang sudah terisi otomatis ke kami!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="f-logo">K<span>✦</span>artiasa</div>
+        <div class="f-desc">Catering masakan Melayu Sambas otentik untuk semua momen spesialmu. Dimasak dengan hati, disajikan dengan bangga dari Ngabang, Kalimantan Barat.</div>
+        <a href="https://wa.me/6282351657825" class="wa-btn-big" style="margin-top:1.5rem;display:inline-flex;" target="_blank">💬 &nbsp;WhatsApp Kami</a>
+      </div>
+      <div>
+        <div class="f-col-title">Navigasi</div>
+        <a href="#paket" class="f-link">Paket Catering</a>
+        <a href="#menu" class="f-link">Menu Hidangan</a>
+        <a href="#kalkulator" class="f-link">Estimasi Harga</a>
+        <a href="#ulasan" class="f-link">Ulasan Pelanggan</a>
+        <a href="#lokasi" class="f-link">Lokasi</a>
+        <a href="#pesan" class="f-link">Pesan Sekarang</a>
+      </div>
+      <div>
+        <div class="f-col-title">Kontak</div>
+        <div class="f-link" style="cursor:default;pointer-events:none;">📍 Hilir Kantor, Ngabang</div>
+        <div class="f-link" style="cursor:default;pointer-events:none;">Kab. Landak, Kalbar 79357</div>
+        <div class="f-link" style="cursor:default;pointer-events:none;margin-top:.5rem;">🕐 Setiap hari 08.00–21.00 WIB</div>
+        <div class="f-link" style="cursor:default;pointer-events:none;margin-top:.5rem;">🗺️ 9WVW+89V Ngabang</div>
+      </div>
+    </div>
+    <div class="f-bottom">© 2025 Kartiasa Catering &nbsp;·&nbsp; Masakan Melayu Sambas &nbsp;·&nbsp; Ngabang, Kalimantan Barat</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/6282351657825" class="wa-float" target="_blank">💬 Pesan via WA</a>
+
+<script>
+// LOADER
+window.addEventListener('load',function(){
+  setTimeout(function(){document.getElementById('loader').classList.add('hide');},2000);
+});
+
+// NAV
+var navOpen=false;
+function toggleMenu(){
+  navOpen=!navOpen;
+  var nl=document.getElementById('navLinks');
+  var hb=document.querySelector('.hamburger');
+  nl.classList.toggle('open',navOpen);
+  hb.classList.toggle('open',navOpen);
+}
+// Close menu when a link is clicked
+document.querySelectorAll('#navLinks a').forEach(function(a){
+  a.addEventListener('click',function(){
+    navOpen=false;
+    document.getElementById('navLinks').classList.remove('open');
+    document.querySelector('.hamburger').classList.remove('open');
+  });
+});
+// Close menu on outside click
+document.addEventListener('click',function(e){
+  if(navOpen && !e.target.closest('nav')){
+    navOpen=false;
+    document.getElementById('navLinks').classList.remove('open');
+    document.querySelector('.hamburger').classList.remove('open');
+  }
+});
+window.addEventListener('scroll',function(){
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// REVEAL ON SCROLL
+var revealEls=document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+var revealObserver=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target);}
+  });
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+revealEls.forEach(function(el){revealObserver.observe(el);});
+
+// MENU FILTER
+function filterMenu(btn,cat){
+  document.querySelectorAll('.mtab').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  document.querySelectorAll('#menuGrid .mcard').forEach(function(c){
+    c.style.display=(cat==='semua'||c.dataset.cat===cat)?'block':'none';
+  });
+}
+
+// KALKULATOR
+function hitungHarga(){
+  var p=parseInt(document.getElementById('sliderPorsi').value);
+  var h=parseInt(document.getElementById('selPaket').value);
+  document.getElementById('valPorsi').textContent=p;
+  var total=p*h;
+  document.getElementById('totalHarga').textContent='Rp '+total.toLocaleString('id-ID');
+  var b=p+' orang × Rp '+h.toLocaleString('id-ID')+' = Rp '+total.toLocaleString('id-ID');
+  b+='\n* Belum termasuk biaya antar (jika ada)';
+  document.getElementById('breakdownHarga').textContent=b;
+}
+hitungHarga();
+
+// PAKET CLICK
+function pesanPaket(nama){
+  document.getElementById('pesan').scrollIntoView({behavior:'smooth'});
+  setTimeout(function(){
+    var s=document.getElementById('fAcara');
+    for(var i=0;i<s.options.length;i++){if(s.options[i].text===nama){s.selectedIndex=i;break;}}
+  },700);
+}
+
+// FORM SUBMIT → langsung WA
+function kirimForm(){
+  var n=document.getElementById('fNama').value.trim();
+  var w=document.getElementById('fWa').value.trim();
+  var a=document.getElementById('fAcara').value;
+  var t=document.getElementById('fTanggal').value;
+  var p=document.getElementById('fPorsi').value.trim();
+  var antar=document.getElementById('fAntar').value;
+  var catatan=document.getElementById('fCatatan').value.trim();
+
+  if(!n||!w||!a){
+    alert('Mohon isi nama, nomor WhatsApp, dan pilih paket terlebih dahulu.');
+    return;
+  }
+
+  // Format tanggal
+  var tglStr='';
+  if(t){
+    var d=new Date(t);
+    tglStr=d.toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  }
+
+  // Susun pesan WA
+  var msg='Halo Kartiasa Catering 👋\n\n';
+  msg+='Saya ingin memesan catering:\n\n';
+  msg+='👤 *Nama:* '+n+'\n';
+  msg+='📱 *No. WA:* '+w+'\n';
+  msg+='🍱 *Paket:* '+a+'\n';
+  if(tglStr) msg+='📅 *Tanggal:* '+tglStr+'\n';
+  if(p) msg+='👥 *Jumlah porsi:* '+p+' orang\n';
+  if(antar) msg+='🚐 *Pengambilan:* '+antar+'\n';
+  if(catatan) msg+='📝 *Catatan:* '+catatan+'\n';
+  msg+='\nMohon konfirmasi ketersediaan dan total biaya. Terima kasih! 🙏';
+
+  document.getElementById('successMsg').style.display='block';
+  document.querySelector('.f-submit').style.display='none';
+
+  // Buka WA
+  setTimeout(function(){
+    window.open('https://wa.me/6282351657825?text='+encodeURIComponent(msg),'_blank');
+  },600);
+}
+
+// STAGGER REVEAL for paket cards
+document.querySelectorAll('.paket-card').forEach(function(el,i){
+  el.style.transitionDelay=(i*0.08)+'s';
+});
+document.querySelectorAll('.why-item').forEach(function(el,i){
+  el.style.transitionDelay=(i*0.08)+'s';
+});
+document.querySelectorAll('.mcard').forEach(function(el,i){
+  el.style.transitionDelay=(i*0.04)+'s';
+});
+</script>
+</body>
+</html>
